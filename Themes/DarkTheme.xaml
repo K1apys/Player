@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="SidebarBrush" Color="#1E1E2E"/>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DataGridBackground" Color="#0F0F1A"/>
+    <SolidColorBrush x:Key="DataGridForeground" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="DataGridHeaderBackground" Color="#2D2D3E"/>
+    <SolidColorBrush x:Key="DataGridHeaderForeground" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="BottomBarBrush" Color="#1E1E2E"/>
+    <SolidColorBrush x:Key="ButtonBackground" Color="#2D2D3E"/>
+    <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TextForeground" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="SubTextForeground" Color="#AAAAAA"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#2D2D3E"/>
+    <SolidColorBrush x:Key="ListBoxItemBackground" Color="#1E1E2E"/>
+    <SolidColorBrush x:Key="ListBoxItemForeground" Color="#E0E0E0"/>
+
+</ResourceDictionary>
