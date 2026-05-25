@@ -23,10 +23,15 @@ namespace MusicPlayer.Services
                     string ext = Path.GetExtension(file).ToLower();
                     if (supportedExtensions.Contains(ext))
                     {
-                        if (!_allSongs.Any(s => s.FilePath == file))
+                        // Проверяем дубликаты как в _allSongs, так и в текущем списке songs
+                        if (!_allSongs.Any(s => s.FilePath == file) && 
+                            !songs.Any(s => s.FilePath == file))
                         {
                             Song song = Song.FromFile(file);
-                            songs.Add(song);
+                            if (song != null)
+                            {
+                                songs.Add(song);
+                            }
                         }
                     }
                 }
