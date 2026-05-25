@@ -28,6 +28,7 @@ namespace MusicPlayer.ViewModels
             _playback = playback;
 
             Queue = new ObservableCollection<Song>();
+            Queue.CollectionChanged += (s, e) => OnPropertyChanged(nameof(NowPlayingCount));
 
             OriginalQueue =
                 new ObservableCollection<Song>();

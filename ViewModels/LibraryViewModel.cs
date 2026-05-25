@@ -91,11 +91,16 @@ namespace MusicPlayer.ViewModels
 
         private void AddFolderMethod(object parameter)
         {
-            using (var dialog =
-                   new System.Windows.Forms.FolderBrowserDialog())
+            var dialog = new System.Windows.Forms.FolderBrowserDialog
             {
-                if (dialog.ShowDialog() ==
-                    System.Windows.Forms.DialogResult.OK)
+                Description = "Выберите папку с музыкой",
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = false
+            };
+
+            try
+            {
+                if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
                     string path = dialog.SelectedPath;
 
@@ -136,6 +141,10 @@ namespace MusicPlayer.ViewModels
                         _scannedFoldersFile,
                         path + Environment.NewLine);
                 }
+            }
+            finally
+            {
+                dialog.Dispose();
             }
         }
 

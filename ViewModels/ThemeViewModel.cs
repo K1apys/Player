@@ -38,6 +38,10 @@ namespace MusicPlayer.ViewModels
 
         private void ApplyTheme()
         {
+            if (Application.Current == null ||
+                Application.Current.Resources == null)
+                return;
+
             var resources =
                 Application.Current.Resources
                     .MergedDictionaries;

@@ -46,36 +46,44 @@ namespace MusicPlayer.Services
 
         public PlaybackService()
         {
-            _outputDevice = new WaveOutEvent();
-
-            _timer = new Timer(200);
-
-            _timer.Elapsed += (s, e) =>
+            try
             {
-                PositionChanged?.Invoke(CurrentPosition);
-            };
+                _outputDevice = new WaveOutEvent();
+                _timer = new Timer(200);
 
-            _timer.Start();
-
-            _outputDevice.PlaybackStopped += (s, e) =>
-            {
-                bool reachedEnd =
-                    _audioFileReader != null &&
-                    _audioFileReader.CurrentTime >=
-                    _audioFileReader.TotalTime - TimeSpan.FromMilliseconds(500);
-
-                IsPlayingChanged?.Invoke(false);
-
-                if (reachedEnd &&
-                    !_isManuallyStopped &&
-                    !_isChangingTrack)
+                _timer.Elapsed += (s, e) =>
                 {
-                    PlaybackStopped?.Invoke();
-                }
+                    PositionChanged?.Invoke(CurrentPosition);
+                };
 
-                _isChangingTrack = false;
-                _isManuallyStopped = false;
-            };
+                _timer.Start();
+
+                _outputDevice.PlaybackStopped += (s, e) =>
+                {
+                    bool reachedEnd =
+                        _audioFileReader != null &&
+                        _audioFileReader.CurrentTime >=
+                        _audioFileReader.TotalTime - TimeSpan.FromMilliseconds(500);
+
+                    IsPlayingChanged?.Invoke(false);
+
+                    if (reachedEnd &&
+                        !_isManuallyStopped &&
+                        !_isChangingTrack)
+                    {
+                        PlaybackStopped?.Invoke();
+                    }
+
+                    _isChangingTrack = false;
+                    _isManuallyStopped = false;
+                };
+            }
+            catch
+            {
+                _timer?.Dispose();
+                _outputDevice?.Dispose();
+                throw;
+            }
         }
 
         public void Load(Song song)
